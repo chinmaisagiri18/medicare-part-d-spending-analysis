@@ -1,5 +1,7 @@
 # Medicare Part D drug spending: what is driving the growth?
 
+**Live dashboard:** [Tableau Public](https://public.tableau.com/views/Part_D_Spending/PartDSpendingDashboard)
+
 An analysis of the CMS **Medicare Part D Spending by Drug** data, delivered three ways for three audiences:
 an **Excel model** for analysts, a **Tableau dashboard** for managers, and a **one-page memo** for executives.
 
