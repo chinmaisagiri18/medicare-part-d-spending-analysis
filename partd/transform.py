@@ -134,8 +134,13 @@ def dq_checks(raw: pd.DataFrame, long: pd.DataFrame, drug: pd.DataFrame) -> pd.D
         "Overall row disagrees with its manufacturer rows", severity="warn")
 
     c = long.dropna(subset=["total_claims", "total_beneficiaries"])
-    add("claims >= beneficiaries", int((c["total_claims"] < c["total_beneficiaries"]).sum()), len(c),
-        "Each beneficiary has at least one claim")
+    bad = c["total_claims"] < c["total_beneficiaries"]
+    add("claims >= beneficiaries (manufacturer rows)", int((bad & ~c["is_overall"]).sum()),
+        int((~c["is_overall"]).sum()), "Each beneficiary has at least one claim")
+    add("claims >= beneficiaries (Overall rows)", int((bad & c["is_overall"]).sum()),
+        int(c["is_overall"].sum()),
+        "Some CMS Overall rows publish fewer claims than beneficiaries; reported, and claims are not "
+        "used in any metric", severity="warn")
 
     c = long.dropna(subset=["avg_spend_per_claim", "total_claims"])
     c = c[c["total_claims"] > 0]

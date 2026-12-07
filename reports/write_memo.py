@@ -33,6 +33,8 @@ def main() -> None:
     price = bridge["Price (unit cost) change"]
     vol = bridge["Volume (dosage units) change"]
     price_share, vol_share = price / growth, vol / growth
+    new_drugs = bridge["New to Part D"]
+    new_share = new_drugs / growth
     driver = "more units dispensed" if vol > price else "higher spending per unit"
 
     top10 = m.nsmallest(10, "rank_last")
@@ -69,7 +71,8 @@ def main() -> None:
 
 Part D gross drug spending rose from {b(s0)} in {y0} to {b(s1)} in {y1}, {pct(cagr)} a year.
 Most of the {b(growth)} increase came from **{driver}**: volume explains {pct(vol_share)} of the growth and
-unit cost explains {pct(price_share)}. Spending is concentrated: {n_80} of {n_drugs:,} drugs make up 80% of it,
+unit cost explains {pct(price_share)}, and drugs new to Part D since {y0} add {b(new_drugs)}
+({pct(new_share)} of the growth). Spending is concentrated: {n_80} of {n_drugs:,} drugs make up 80% of it,
 and the drugs picked for Medicare price negotiation account for {pct(neg_share)} of {y1} spending.
 
 ## Findings
